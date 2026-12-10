@@ -1,7 +1,10 @@
 import KAGO_framework.Config;
 import KAGO_framework.control.MainController;
+import com.sun.tools.javac.Main;
 
-public class MainProgram {
+import javax.swing.*;
+
+public class MainProgram  extends JFrame {
 
     /**
      * Die Main-Methode von Java startet das Programm. Sie ist einzigartig im ganzen Projekt.
@@ -11,6 +14,7 @@ public class MainProgram {
      * Der gesamte Prozess endet mit dem Erzeugen eines Objekts der Klasse "ProgramController", die sich im Paket "my_project > control"
      * befindet. Dort sollte deine Arbeit beginnen.
      */
+
     public static void main (String[] args){
         MainController.startFramework();
     }
