@@ -1,7 +1,6 @@
 package my_project.control;
 
 import KAGO_framework.control.ViewController;
-import KAGO_framework.view.DrawTool;
 import my_project.model.BG;
 import my_project.view.ChatWindow;
 
