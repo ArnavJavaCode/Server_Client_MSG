@@ -4,6 +4,8 @@ import my_project.control.ChatServer;
 
 import javax.swing.*;
 import java.awt.*;
+import java.util.HashMap;
+import java.util.Map;
 
 public class UserWindow {
     private JPanel userMain;
@@ -16,15 +18,18 @@ public class UserWindow {
     public UserWindow() {
         userMain.setLayout(new BoxLayout(userMain, BoxLayout.Y_AXIS));
         //placeholder muss noch eine echte Nutzerliste geben
-        int[] placeholder = {0, 1, 2, 3, 4, 5, 6, 7};
+        String[] placeholder = {"Alice", "Bob", "Pumpkin", "Yeah"};
         for (int i = 0; i < placeholder.length; i++) {
+            int curindex = i;
             JButton userbutton = new JButton();
-            userbutton.setText("new user");
+            userbutton.setText(placeholder[curindex]);
 
             userbutton.addActionListener(e -> {
                 JFrame frame = new JFrame("MSG");
-                frame.setContentPane(new ChatWindow().getPanel());
-                frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+                ChatWindow curChatWindow = new ChatWindow();
+                frame.setContentPane(curChatWindow.getPanel());
+                curChatWindow.setCuruser(placeholder[curindex]);
+                frame.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
                 frame.setPreferredSize(new Dimension(1280, 720));
                 frame.pack();
                 frame.setVisible(true);

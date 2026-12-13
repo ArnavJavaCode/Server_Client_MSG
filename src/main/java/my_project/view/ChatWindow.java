@@ -16,6 +16,10 @@ public class ChatWindow {
         return panelMain;
     }
 
+    public void setCuruser(String username) {
+        curuser.setText(username);
+    }
+
     public ChatWindow() {
         Color bgcolor = new Color(57,58,64);
         Color darkline = new Color(25, 26, 28);
@@ -42,6 +46,7 @@ public class ChatWindow {
         messageBox.setColumns(50);
         messageBox.setOpaque(true);
 
+
         Color msgboxcolor = new Color(88, 101, 242);
         messageBox.setBackground(msgboxcolor);
         messageBox.setForeground(new Color(219, 222, 225));
@@ -65,6 +70,29 @@ public class ChatWindow {
 
 
     }
+
+    public void addIncomingMSG(String text) {
+        JTextArea messageBox = new JTextArea(text);
+        messageBox.setEditable(false);
+        messageBox.setLineWrap(true);
+        messageBox.setWrapStyleWord(true);
+        messageBox.setColumns(22);
+
+        Color incomingColor = new Color(43, 45, 49);
+        messageBox.setBackground(incomingColor);
+        messageBox.setForeground(new Color(219, 222, 225));
+        messageBox.setBorder(new LineBorder(incomingColor, 10, true));
+        messageBox.setFont(new Font("Segoe UI", Font.PLAIN, 15));
+
+        JPanel rowWrapper = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        rowWrapper.setOpaque(false);
+        rowWrapper.add(messageBox);
+
+        MSGS.add(rowWrapper);
+        MSGS.revalidate();
+        MSGS.repaint();
+    }
+
 
     private void createUIComponents() {
         chatInput = new JTextField();
