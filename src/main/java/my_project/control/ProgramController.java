@@ -42,6 +42,8 @@ public class ProgramController {
      * was zu diesem Zeipunkt passieren muss.
      */
     public void startProgram() {
+        String ip = JOptionPane.showInputDialog(null, "Server IP:", "127.0.0.1");
+        String name = JOptionPane.showInputDialog(null, "Nickname:");
         UserWindow window = new UserWindow();
         frame.setContentPane(window.getuserPanel());
         frame.setTitle("Select User");
