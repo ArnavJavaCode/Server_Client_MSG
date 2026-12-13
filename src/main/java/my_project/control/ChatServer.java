@@ -13,6 +13,10 @@ public class ChatServer extends Server {
         this.pNutzerListe = pNutzerListe;
     }
 
+    public List<Nutzer> getpNutzerListe() {
+        return pNutzerListe;
+    }
+
     @Override
     public void processNewConnection(String pClientIP, int pClientPort) {
 

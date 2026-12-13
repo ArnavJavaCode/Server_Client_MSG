@@ -3,6 +3,7 @@ package my_project.control;
 import KAGO_framework.control.ViewController;
 import my_project.model.BG;
 import my_project.view.ChatWindow;
+import my_project.view.UserWindow;
 
 import javax.swing.*;
 import java.awt.*;
@@ -22,7 +23,6 @@ public class ProgramController {
 
     // Referenzen
     private final ViewController viewController;  // diese Referenz soll auf ein Objekt der Klasse viewController zeigen. Über dieses Objekt wird das Fenster gesteuert.
-    private BG bg;
     private JFrame frame = new JFrame();
     /**
      * Konstruktor
@@ -42,11 +42,11 @@ public class ProgramController {
      * was zu diesem Zeipunkt passieren muss.
      */
     public void startProgram() {
-        ChatWindow window = new ChatWindow();
-        frame.setContentPane(window.getPanel());
-        frame.setTitle("MSG");
+        UserWindow window = new UserWindow();
+        frame.setContentPane(window.getuserPanel());
+        frame.setTitle("Select User");
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setPreferredSize(new Dimension(1280, 720));
+        frame.setPreferredSize(new Dimension(600, 629));
         frame.pack();
         frame.setVisible(true);
     }

@@ -10,7 +10,7 @@ public class Config {
     public final static String WINDOW_TITLE = "MSG";
 
     // Konfiguration des Standardfensters: Anzeige und Breite des Programmfensters (Width) und Höhe des Programmfensters (Height)
-    public final static boolean SHOW_DEFAULT_WINDOW = true;
+    public final static boolean SHOW_DEFAULT_WINDOW = false;
     public final static int WINDOW_WIDTH = 600;
     public final static int WINDOW_HEIGHT = 600+29;   // Effektive Höhe ist etwa 29 Pixel geringer (Titelleiste wird mitgezählt)
 
