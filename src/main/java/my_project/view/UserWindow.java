@@ -23,6 +23,7 @@ public class UserWindow {
             int curindex = i;
             JButton userbutton = new JButton();
             userbutton.setText(placeholder[curindex]);
+            userbutton.setToolTipText("User: " + placeholder[curindex]);
 
             userbutton.addActionListener(e -> {
                 JFrame frame = new JFrame("MSG");
