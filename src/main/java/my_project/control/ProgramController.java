@@ -20,6 +20,8 @@ public class ProgramController {
 
     //Attribute
 
+    ChatClient test;
+    ChatServer server;
 
     // Referenzen
     private final ViewController viewController;  // diese Referenz soll auf ein Objekt der Klasse viewController zeigen. Über dieses Objekt wird das Fenster gesteuert.
@@ -51,6 +53,8 @@ public class ProgramController {
         frame.setPreferredSize(new Dimension(600, 629));
         frame.pack();
         frame.setVisible(true);
+        server = new ChatServer(50000);
+        test = new ChatClient("127.0.0.1", 50000);
     }
 
     /**
@@ -58,6 +62,11 @@ public class ProgramController {
      * @param dt Zeit seit letztem Frame in Sekunden
      */
     public void updateProgram(double dt){
-
+        if(test.isConnected()){
+            System.out.println("Connected to server");
+        }else{
+            System.out.println("Disconnected from server");
     }
-}
+        test.send("LOGIN:test");
+        test.close();
+}}

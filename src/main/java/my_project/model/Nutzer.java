@@ -8,11 +8,10 @@ public class Nutzer {
     private String password;
     private String raum;
 
-    public Nutzer(String ip, int port, String username, String password) {
+    public Nutzer(String ip, int port, String username) {
         this.ip = ip;
         this.port = port;
         this.username = username;
-        this.password = password;
     }
 
     public String getIp(){

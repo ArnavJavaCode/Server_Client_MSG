@@ -11,4 +11,17 @@ public class ChatClient extends Client{
     @Override
     public void processMessage(String pMessage) {
     }
+
+    public void anmelden(String name){
+        send("LOGIN:"+ name);
+    }
+    public void abmelden(){
+        send("QUIT");
+    }
+    public void wechselRaum(String raum){
+        send("JOIN:" + raum);
+    }
+    public void sendeNachricht(String nachricht){
+
+    }
 }
