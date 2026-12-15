@@ -21,38 +21,32 @@ public class ChatClient extends Client {
 
     @Override
     public void processMessage(String pMessage) {
-        String[] teile = pMessage.split(":", 3);
-        String befehl = teile[0];
+        String[] parts = pMessage.split(":", 3);
+        String befehl = parts[0];
 
-        if (pMessage.startsWith("USERLIST:")) {
+        if (befehl.equals("USERLIST")) {
             String rawList = pMessage.substring(9);
             String[] users = rawList.isEmpty() ? new String[]{} : rawList.split(":");
             SwingUtilities.invokeLater(() -> {
                 if (userWindow != null) userWindow.updateUserList(users);
             });
-        } else if (pMessage.startsWith("CHAT:")) {
-            String[] parts = pMessage.split(":", 3);
-            if (parts.length == 3 && !parts[1].equals(myName)) {
-                SwingUtilities.invokeLater(() -> {
-                    if (userWindow != null) {
-                        ChatWindow win = userWindow.openChatWith("Alle");
-                        win.addIncomingMSG(parts[1] + ": " + parts[2]);
-                    }
-                });
-            }
-        } else if (pMessage.startsWith("PRIVAT:")) {
-            String[] parts = pMessage.split(":", 3);
-            if (parts.length == 3) {
-                SwingUtilities.invokeLater(() -> {
-                    if (userWindow != null) {
-                        ChatWindow win = userWindow.openChatWith(parts[1]);
-                        win.addIncomingMSG(parts[2]);
-                    }
-                });
-            }
-        } else if (pMessage.startsWith("ERR:")) {
+        } else if (befehl.equals("CHAT") && parts.length == 3 && !parts[1].equals(myName)) {
+            SwingUtilities.invokeLater(() -> {
+                if (userWindow != null) {
+                    ChatWindow win = userWindow.openChatWith("Alle");
+                    win.addIncomingMSG(parts[1] + ": " + parts[2]);
+                }
+            });
+        } else if (befehl.equals("PRIVAT") && parts.length == 3) {
+            SwingUtilities.invokeLater(() -> {
+                if (userWindow != null) {
+                    ChatWindow win = userWindow.openChatWith(parts[1]);
+                    win.addIncomingMSG(parts[2]);
+                }
+            });
+        } else if (befehl.equals("ERR") && parts.length >= 2) {
             SwingUtilities.invokeLater(() ->
-                    JOptionPane.showMessageDialog(null, "Server Fehler: " + pMessage.substring(4))
+                    JOptionPane.showMessageDialog(null, "Server Fehler: " + parts[1])
             );
         }
     }
@@ -78,18 +72,5 @@ public class ChatClient extends Client {
             send("MSG:" + nachricht);
         }
     }
-    private String uebersetzeFehler(String pCode) {
-        switch (pCode) {
-            case "NAME_TAKEN":
-                return "Dieser Benutzername ist bereits vergeben!";
-            case "EMPTY_NAME":
-                return "Bitte gib einen Benutzernamen ein!";
-            case "USER_NOT_FOUND":
-                return "Der Empfänger wurde nicht gefunden!";
-            case "NOT_LOGGED_IN":
-                return "Du bist nicht angemeldet!";
-            default:
-                return "Unbekannter Fehler: " + pCode;
-        }
-    }
+
 }

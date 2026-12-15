@@ -28,9 +28,14 @@ public class ProgramController {
 
         server = new ChatServer(50000);
 
+
         client = new ChatClient("127.0.0.1", 50000);
         UserWindow window = new UserWindow(client, name.trim());
         client.setUserWindow(window);
+
+        if(client.isConnected()){
+            System.out.println("Client is connected!");
+        }
 
         frame.setContentPane(window.getuserPanel());
         frame.setTitle("Online-Nutzer (" + name.trim() + ")");

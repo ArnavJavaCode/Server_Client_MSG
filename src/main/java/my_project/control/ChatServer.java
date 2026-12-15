@@ -28,7 +28,7 @@ public class ChatServer extends Server {
         String[] teile = pMessage.split(":");
         String befehl = teile[0];
 
-        //LOGIN
+
         if(befehl.equals("LOGIN") && teile.length >= 2){
             String wunschName = teile[1].trim();
 
@@ -39,7 +39,7 @@ public class ChatServer extends Server {
             } else {
                 pNutzerListe.append(new Nutzer(pClientIP, pClientPort, wunschName));
                 send(pClientIP, pClientPort, "OK:LOGIN_SUCCESS");
-                send(pClientIP, pClientPort, "ROOM_INFO:allgemein");
+                System.out.println("Login Successfull! Name: " + wunschName);
                 sendeNutzerToAll();
             }
             return;
@@ -87,7 +87,7 @@ public class ChatServer extends Server {
             pNutzerListe.remove();
             sendeNutzerToAll();
         }
-        System.out.println("Verbindung getrennt: "+pClientIP+":"+pClientPort);
+        System.out.println("Verbindung getrennt: " + pClientIP + ":" + pClientPort);
     }
 
     public Nutzer findeNutzer(String ip, int port) {
