@@ -11,10 +11,10 @@ public class ChatServer extends Server {
 
     public ChatServer(int pServerPort) {
         super(pServerPort);
-        pNutzerListe = new List<Nutzer>();
+        pNutzerListe = new List<>();
     }
 
-    public List<Nutzer> getpNutzerListe() {
+    public List<Nutzer> getNutzerListe() {
         return pNutzerListe;
     }
 

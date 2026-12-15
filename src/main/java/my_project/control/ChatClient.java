@@ -45,9 +45,12 @@ public class ChatClient extends Client {
                 }
             });
         } else if (befehl.equals("ERR") && parts.length >= 2) {
-            SwingUtilities.invokeLater(() ->
-                    JOptionPane.showMessageDialog(null, "Server Fehler: " + parts[1])
-            );
+            SwingUtilities.invokeLater(() -> {
+                JOptionPane.showMessageDialog(null, "Server Fehler: " + parts[1]);
+                System.exit(0);
+            });
+
+
         }
     }
 
