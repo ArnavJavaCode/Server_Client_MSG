@@ -4,7 +4,6 @@ import KAGO_framework.model.abitur.datenstrukturen.List;
 import KAGO_framework.model.abitur.netz.Server;
 import my_project.model.Nutzer;
 
-
 public class ChatServer extends Server {
 
     private List<Nutzer> pNutzerListe;
@@ -20,7 +19,6 @@ public class ChatServer extends Server {
 
     @Override
     public void processNewConnection(String pClientIP, int pClientPort) {
-
     }
 
     @Override
@@ -28,32 +26,49 @@ public class ChatServer extends Server {
         String[] teile = pMessage.split(":");
         String befehl = teile[0];
 
-        if(befehl.equals("LOGIN") && teile.length >= 2){
+        if (befehl.equals("LOGIN") && teile.length >= 2) {
             String wunschName = teile[1].trim();
 
-            if(wunschName.isEmpty()){
-                send(pClientIP,pClientPort,"ERR:EMPTY_NAME");
-            }else if(findeNutzer(wunschName) != null){
-                send(pClientIP,pClientPort,"ERR:NAME_ALREADY_TAKEN");
-            }else {
+            if (wunschName.isEmpty()) {
+                send(pClientIP, pClientPort, "ERR:EMPTY_NAME");
+            } else if (findeNutzer(wunschName) != null) {
+                send(pClientIP, pClientPort, "ERR:NAME_ALREADY_TAKEN");
+            } else {
                 pNutzerListe.append(new Nutzer(pClientIP, pClientPort, wunschName));
-                send(pClientIP,pClientPort,"OK:LOGIN_SUCCESS");
-                send(pClientIP,pClientPort,"ROOM_INFO:allgemein");
+                send(pClientIP, pClientPort, "OK:LOGIN_SUCCESS");
+                send(pClientIP, pClientPort, "ROOM_INFO:allgemein");
                 sendeNutzerToAll();
             }
+            return;
         }
 
         Nutzer absender = findeNutzer(pClientIP, pClientPort);
-        if(absender == null){
-            send(pClientIP,pClientPort,"ERR:NOT_LOGGED_IN");
+        if (absender == null) {
+            send(pClientIP, pClientPort, "ERR:NOT_LOGGED_IN");
+            return;
+        }
+
+        if (befehl.equals("MSG") && teile.length >= 2) {
+            String text = pMessage.substring(4);
+            sendToAll("CHAT:" + absender.getUsername() + ":" + text);
+        } else if (befehl.equals("WHISPER") && teile.length >= 3) {
+            Nutzer empfaenger = findeNutzer(teile[1]);
+            if (empfaenger != null) {
+                String text = pMessage.split(":", 3)[2];
+                send(empfaenger.getIp(), empfaenger.getPort(), "PRIVAT:" + absender.getUsername() + ":" + text);
+            } else {
+                send(pClientIP, pClientPort, "ERR:USER_NOT_FOUND");
+            }
+        } else if (befehl.equals("QUIT")) {
+            closeConnection(pClientIP, pClientPort);
         }
     }
 
-    public void sendeNutzerToAll(){
+    public void sendeNutzerToAll() {
         String namen = "";
         pNutzerListe.toFirst();
-        while(pNutzerListe.hasAccess()){
-            if(!namen.isEmpty()){
+        while (pNutzerListe.hasAccess()) {
+            if (!namen.isEmpty()) {
                 namen += ":";
             }
             namen += pNutzerListe.getContent().getUsername();
@@ -64,25 +79,29 @@ public class ChatServer extends Server {
 
     @Override
     public void processClosingConnection(String pClientIP, int pClientPort) {
-
+        if (findeNutzer(pClientIP, pClientPort) != null) {
+            pNutzerListe.remove();
+            sendeNutzerToAll();
+        }
     }
 
     public Nutzer findeNutzer(String ip, int port) {
-        if(!pNutzerListe.isEmpty()){
+        if (!pNutzerListe.isEmpty()) {
             pNutzerListe.toFirst();
-            while(pNutzerListe.hasAccess()){
+            while (pNutzerListe.hasAccess()) {
                 Nutzer current = pNutzerListe.getContent();
-                if(current.getIp().equals(ip) && current.getPort() == port){
+                if (current.getIp().equals(ip) && current.getPort() == port) {
                     return current;
-                }else{
+                } else {
                     pNutzerListe.next();
                 }
-            }}
-
+            }
+        }
         return null;
     }
+
     public Nutzer findeNutzer(String username) {
-        if(!pNutzerListe.isEmpty()) {
+        if (!pNutzerListe.isEmpty()) {
             pNutzerListe.toFirst();
             while (pNutzerListe.hasAccess()) {
                 Nutzer current = pNutzerListe.getContent();
