@@ -21,19 +21,14 @@ public class ProgramController {
     }
 
     public void startProgram() {
-        String ip = JOptionPane.showInputDialog(null, "Server IP:", "127.0.0.1");
         String name = JOptionPane.showInputDialog(null, "Nickname:");
 
-        if (ip == null || ip.trim().isEmpty()) ip = "127.0.0.1";
         if (name == null || name.trim().isEmpty()) name = "Gast";
 
-        // Startet den Server (falls Port 50000 schon belegt ist, passiert durch Server.java einfach nichts)
-        if (ip.equals("127.0.0.1")) {
-            server = new ChatServer(50000);
-            try { Thread.sleep(200); } catch (InterruptedException ignored) {}
-        }
 
-        client = new ChatClient(ip.trim(), 50000);
+        server = new ChatServer(50000);
+
+        client = new ChatClient("127.0.0.1", 50000);
         UserWindow window = new UserWindow(client, name.trim());
         client.setUserWindow(window);
 
@@ -50,7 +45,6 @@ public class ProgramController {
         frame.pack();
         frame.setVisible(true);
 
-        try { Thread.sleep(150); } catch (InterruptedException ignored) {}
         client.anmelden(name.trim());
     }
 

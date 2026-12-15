@@ -35,8 +35,7 @@ public class ChatClient extends Client {
             if (parts.length == 3 && !parts[1].equals(myName)) {
                 SwingUtilities.invokeLater(() -> {
                     if (userWindow != null) {
-                        ChatWindow win = userWindow.getAktuellesChatFenster();
-                        if (win == null) win = userWindow.openChatWith("Alle");
+                        ChatWindow win = userWindow.openChatWith("Alle");
                         win.addIncomingMSG(parts[1] + ": " + parts[2]);
                     }
                 });
@@ -46,9 +45,8 @@ public class ChatClient extends Client {
             if (parts.length == 3) {
                 SwingUtilities.invokeLater(() -> {
                     if (userWindow != null) {
-                        ChatWindow win = userWindow.getAktuellesChatFenster();
-                        if (win == null) win = userWindow.openChatWith(parts[1]);
-                        win.addIncomingMSG(parts[1] + ": " + parts[2]);
+                        ChatWindow win = userWindow.openChatWith(parts[1]);
+                        win.addIncomingMSG(parts[2]);
                     }
                 });
             }

@@ -61,7 +61,7 @@ public class ChatWindow {
         messageBox.setEditable(false);
         messageBox.setLineWrap(true);
         messageBox.setWrapStyleWord(true);
-        if (text.length() > 35) messageBox.setColumns(35);
+        messageBox.setColumns(35);
 
         Color msgboxcolor = new Color(88, 101, 242);
         messageBox.setBackground(msgboxcolor);
@@ -72,6 +72,8 @@ public class ChatWindow {
         JPanel rowWrapper = new JPanel(new FlowLayout(FlowLayout.RIGHT));
         rowWrapper.setOpaque(false);
         rowWrapper.add(messageBox);
+
+
 
         MSGS.add(rowWrapper);
         MSGS.revalidate();
@@ -88,7 +90,7 @@ public class ChatWindow {
         messageBox.setEditable(false);
         messageBox.setLineWrap(true);
         messageBox.setWrapStyleWord(true);
-        if (text.length() > 35) messageBox.setColumns(35);
+        messageBox.setColumns(35);
 
         Color incomingColor = new Color(43, 45, 49);
         messageBox.setBackground(incomingColor);
@@ -100,7 +102,7 @@ public class ChatWindow {
         rowWrapper.setOpaque(false);
         rowWrapper.add(messageBox);
 
-        MSGS.add(rowWrapper, MSGS.getComponentCount() - 1);
+        MSGS.add(rowWrapper);
         MSGS.revalidate();
         MSGS.repaint();
 

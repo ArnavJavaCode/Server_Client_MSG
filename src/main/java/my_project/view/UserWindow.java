@@ -10,9 +10,6 @@ public class UserWindow {
     private ChatClient client;
     private String myName;
 
-    // Einfach nur EINE Variable statt komplizierter HashMaps!
-    private ChatWindow aktuellesChatFenster;
-
     public JPanel getuserPanel() {
         return userMain;
     }
@@ -28,10 +25,8 @@ public class UserWindow {
     public void updateUserList(String[] onlineUsers) {
         userMain.removeAll();
 
-        // Button für den Gruppenchat
         addUserButton("Alle");
 
-        // Buttons für alle anderen eingeloggten Nutzer
         for (String user : onlineUsers) {
             if (!user.isEmpty() && !user.equals(myName)) {
                 addUserButton(user);
@@ -55,20 +50,17 @@ public class UserWindow {
         userMain.add(userowWrapper);
     }
 
+
     public ChatWindow openChatWith(String targetName) {
-        aktuellesChatFenster = new ChatWindow(client, targetName);
+        ChatWindow curChatWindow = new ChatWindow(client, targetName);
 
         JFrame frame = new JFrame(myName + " -> Chat mit " + targetName);
-        frame.setContentPane(aktuellesChatFenster.getPanel());
-        frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE); // Schließt ganz normal
-        frame.setPreferredSize(new Dimension(800, 600));
+        frame.setContentPane(curChatWindow.getPanel());
+        frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+        frame.setPreferredSize(new Dimension(1280, 720));
         frame.pack();
         frame.setVisible(true);
 
-        return aktuellesChatFenster;
-    }
-
-    public ChatWindow getAktuellesChatFenster() {
-        return aktuellesChatFenster;
+        return curChatWindow;
     }
 }
