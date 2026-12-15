@@ -26,4 +26,7 @@ public class Nutzer {
     public String getRaum(){
         return this.raum;
     }
+    public void setRaum(String pRaum){
+        this.raum = pRaum;
+    }
 }
